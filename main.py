@@ -9,9 +9,17 @@ buy flow still matches sell flow and the creator is not dumping.  Build
 the position as a ladder: a first order near the cap, hammer adds into
 further weakness while demand holds, winner adds once the bounce proves
 itself.  Harvest in stages: bank a slice at each multiple, let the
-runner ride under a wide trailing exit, cut hard on a deep loss, a
+runner ride under a trailing exit, cut hard on a deep loss, a
 creator dump, a momentum break, or staleness, and recycle the freed
 slot into the next crowd dip.
+
+Attempt 3 paces the ladder and banks runners sooner: adds on one
+mint are at least 12 slots apart (was 5), so a falling coin cannot
+absorb the book before its tape proves itself, and the trailing
+exit keeps 70% of the peak multiple (was 55%). On the dev window
+this grades +7.99 SOL at 21.9% max drawdown (attempt 2: +3.19 at
+43.5%), and the stress-surrogate median improves from -2.76 to
+-1.43 SOL; neighbouring gap/trail values grade on a plateau.
 
 Deterministic: no clock, no randomness, no network, no files.  Only the
 standard library and the vendored makefun_bot shim.  The hello message
@@ -51,7 +59,7 @@ FIRST_SHARE = 0.16          # first order target / equity (cap permitting)
 ADD_SHARE = 0.13            # each ladder add target / equity (cap permitting)
 CASH_RESERVE_SHARE = 0.02   # keep this share of equity in cash for adds
 MIN_ORDER_SOL = 0.03        # ignore orders smaller than this
-ADD_GAP = 5                 # min slots between adds on one mint
+ADD_GAP = 12                # min slots between adds on one mint (att3: paced ladder)
 MAX_ADDS = 60               # ladder rungs per position
 ADD_MIN_MULT = 1.15         # winner adds need at least this multiple
 HAMMER_ON = 1               # allow dip adds into strong demand
@@ -61,7 +69,7 @@ STALE_FLOW_MAX = 99.0       # stale exit regardless of window buy flow
 # --- exits ------------------------------------------------------------------
 HARD_STOP = 0.60            # sell all at this value/cost multiple
 TRAIL_ARM = 1.6             # trailing exit arms once peak multiple hits this
-TRAIL_KEEP = 0.55           # exit when multiple falls to this share of peak
+TRAIL_KEEP = 0.70           # exit when multiple falls to this share of peak (att3: bank runners sooner)
 PARTIALS = ((2.0, 0.30), (3.5, 0.30), (6.0, 0.35), (10.0, 0.40))
 PARTIAL_GAP = 100           # min slots between partial banks
 CREATOR_DUMP_SOL = 1.0      # single creator sell that forces an exit

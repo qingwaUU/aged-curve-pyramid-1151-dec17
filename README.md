@@ -9,7 +9,7 @@ Entry for the make.fun bounty
 a deterministic paper-trading bot for the `pumpfun-replay/v2` harness
 (`pumpfun-forward-6h`, ranked by net PnL, 10 SOL paper capital).
 
-## Strategy (attempt 2: crowd dip-band ladder)
+## Strategy (attempt 3: paced ladder, sooner runner banks)
 
 Attempt 1 waited for aged curves and traded dust (0.03 SOL probes, 0.12 SOL
 per-coin cap) and finished below hold-cash. Attempt 2 inverts both choices:
@@ -25,13 +25,21 @@ from the window reference) rather than chasing strength. A material creator
 sell in the window vetoes entry.
 
 Sizing is equity-share based: first stakes around 16% of equity (subject to
-the harness per-order cap), fast ladder adds around 13% of equity into
+the harness per-order cap), ladder adds around 13% of equity into
 further dips or confirmed strength, a per-coin cap near 55% of equity, and
 total exposure up to ~90% of equity with a small cash reserve. Harvest is
-staged: partial banks at 2x/3.5x/6x/10x, a wide trailing exit on runners
+staged: partial banks at 2x/3.5x/6x/10x, a trailing exit on runners
 after a 1.6x peak, a hard stop near 0.60x cost, momentum-break and
 creator-sell exits, and a stale-position exit that recycles slots into new
 crowd coins after a short cooldown.
+
+Attempt 3 changes only the pacing and the runner exit: adds on one mint
+are at least 12 slots apart (attempt 2: 5), so a falling coin cannot
+absorb the book before its tape proves itself, and the trailing exit
+keeps 70% of the peak multiple (attempt 2: 55%), banking runners
+sooner. Locally on the dev window this grades +7.99 SOL at 21.9% max
+drawdown versus attempt 2's +3.19 SOL at 43.5%, with the
+stress-surrogate median improving from -2.76 to -1.43 SOL.
 
 The bot is deterministic: no clock, environment, or unseeded randomness, and
 all iteration that affects orders is sorted. It speaks the
