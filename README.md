@@ -9,7 +9,7 @@ Entry for the make.fun bounty
 a deterministic paper-trading bot for the `pumpfun-replay/v2` harness
 (`pumpfun-forward-6h`, ranked by net PnL, 10 SOL paper capital).
 
-## Strategy (attempt 3: paced ladder, sooner runner banks)
+## Strategy (attempt 4: paced ladder, tighter runner banks)
 
 Attempt 1 waited for aged curves and traded dust (0.03 SOL probes, 0.12 SOL
 per-coin cap) and finished below hold-cash. Attempt 2 inverts both choices:
@@ -33,13 +33,13 @@ after a 1.6x peak, a hard stop near 0.60x cost, momentum-break and
 creator-sell exits, and a stale-position exit that recycles slots into new
 crowd coins after a short cooldown.
 
-Attempt 3 changes only the pacing and the runner exit: adds on one mint
-are at least 12 slots apart (attempt 2: 5), so a falling coin cannot
-absorb the book before its tape proves itself, and the trailing exit
-keeps 70% of the peak multiple (attempt 2: 55%), banking runners
-sooner. Locally on the dev window this grades +7.99 SOL at 21.9% max
-drawdown versus attempt 2's +3.19 SOL at 43.5%, with the
-stress-surrogate median improving from -2.76 to -1.43 SOL.
+Attempt 4 keeps attempt 3's paced ladder (adds on one mint at least
+12 slots apart, so a falling coin cannot absorb the book before its
+tape proves itself) and tightens the runner bank further: the
+trailing exit keeps 75% of the peak multiple (attempt 3: 70%,
+attempt 2: 55%). Locally on the dev window this grades +8.41 SOL
+at 21.5% max drawdown versus attempt 3's +7.99 SOL at 21.9%, with
+the stress-surrogate median improving from -1.43 to -1.34 SOL.
 
 The bot is deterministic: no clock, environment, or unseeded randomness, and
 all iteration that affects orders is sorted. It speaks the
