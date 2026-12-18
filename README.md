@@ -9,7 +9,7 @@ Entry for the make.fun bounty
 a deterministic paper-trading bot for the `pumpfun-replay/v2` harness
 (`pumpfun-forward-6h`, ranked by net PnL, 10 SOL paper capital).
 
-## Strategy (attempt 5: wider flat-crowd book, deeper pools, slower ladder)
+## Strategy (attempt 6: widest flat-crowd book, shallower pools, faster ladder)
 
 Attempt 1 waited for aged curves and traded dust (0.03 SOL probes, 0.12 SOL
 per-coin cap) and finished below hold-cash. Attempt 2 inverts both choices:
@@ -19,7 +19,7 @@ The bot tracks every curve it sees — creation slot, creator, price
 checkpoints, and recent buy/sell flow with distinct buyers over a ~950-slot
 window. A coin qualifies when the crowd has already shown up (at least six
 distinct recent buyers, at least eight buy trades, buy flow at least 1 SOL
-and ahead of sell flow), real reserves sit in a proven band (16–82 SOL),
+and ahead of sell flow), real reserves sit in a proven band (13–82 SOL),
 and price is flat to pulled back (momentum roughly -80% to 0%
 from the window reference) rather than chasing strength. A material creator
 sell in the window vetoes entry.
@@ -35,14 +35,19 @@ crowd coins after a short cooldown.
 
 Attempt 4 (paced ladder, trailing exit keeping 75% of the peak
 multiple) graded +8.41 SOL at 21.5% max drawdown locally, but with
-only 136 fills over 23 mints. Attempt 5 widens the book: longer
+only 136 fills over 23 mints. Attempt 5 widened the book: longer
 950-slot crowd window, entry band ceiling raised from -12% to flat,
 ladder adds paced to 16 slots, and the reserve floor raised to
-16 SOL. Locally on the dev window this grades +11.95 SOL at 24.0%
-max drawdown, 272 fills over 33 mints, sharpe 0.285, +6.88 SOL at
-double fees. Its stress-surrogate median (-4.79 SOL) is worse than
-attempt 4's (-1.34), so attempt 5 is a variance shot while attempt 4
-stays protected as the final pick.
+16 SOL, grading +11.95 SOL at 24.0% max drawdown, 272 fills over
+33 mints. Attempt 6, the last attempt, pushes breadth further:
+it keeps the 950-slot window and flat band, reopens the shallower
+13–16 SOL proven pools, and restores the faster 12-slot ladder
+gap. Locally on the dev window this grades +12.90 SOL at 26.2%
+max drawdown, 404 fills over 49 mints, sharpe 0.245 — the
+strongest dev result of the broad family. Its stress-surrogate
+median (-5.87 SOL) is worse than attempt 4's (-1.34), so attempt 6
+is a variance shot while attempt 4 stays protected as the final
+pick.
 
 The bot is deterministic: no clock, environment, or unseeded randomness, and
 all iteration that affects orders is sorted. It speaks the

@@ -17,19 +17,22 @@ Attempt 4 kept attempt 3's paced ladder and tightened the runner
 bank (trailing exit keeps 75% of the peak multiple), grading
 +8.41 SOL at 21.5% max drawdown on the dev window, but with only
 136 fills over 23 mints it sat far from the paid places, where
-every entry trades 778+ fills. Attempt 5 widens the book without
-chasing strength: the crowd window lengthens to 950 slots, the
-entry band ceiling rises from -12% to flat (enter a proven crowd
-that is flat or slightly down, never one pressing up -- entering
-strength graded catastrophically), ladder adds pace out to 16
-slots so the wider book cannot concentrate into one falling coin,
-and the real-reserve floor rises to 16 SOL so entries sit in
-deeper proven pools. On the dev window this grades +11.95 SOL
-at 24.0% max drawdown, 272 fills over 33 mints, sharpe 0.285,
-with +6.88 SOL at double fees; neighbouring window/gap values
-grade on a plateau. The stress-surrogate median (-4.79 SOL) is
-worse than attempt 4's, so this is a variance shot taken while
-attempt 4 stays protected as the final pick.
+every entry trades 778+ fills. Attempt 5 widened the book without
+chasing strength: a 950-slot crowd window, an entry band ceiling
+at flat (a proven crowd flat or slightly down, never one pressing
+up -- entering strength graded catastrophically), ladder adds
+paced to 16 slots, and a 16 SOL real-reserve floor, grading
++11.95 SOL at 24.0% drawdown with 272 fills over 33 mints.
+Attempt 6, the last attempt, pushes breadth and turnover harder
+toward the paid line (778+ fills there): it keeps the 950-slot
+window and flat band, but reopens the shallower 13-16 SOL proven
+pools attempt 5 excluded and restores the faster 12-slot ladder
+gap, so more distinct crowds qualify and working positions add
+sooner. On the dev window this grades +12.90 SOL at 26.2% max
+drawdown, 404 fills over 49 mints, sharpe 0.245 -- the strongest
+dev result of the broad family. Its stress-surrogate median
+(-5.87 SOL) is worse than attempt 4's, so this is a variance shot
+taken while attempt 4 stays protected as the final pick.
 
 Deterministic: no clock, no randomness, no network, no files.  Only the
 standard library and the vendored makefun_bot shim.  The hello message
@@ -52,7 +55,7 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 WINDOW = 950                # slots of flow history kept per mint (att5: longer crowd window)
 MIN_AGE = 20                # youngest curve we will touch (slots)
 MAX_AGE = 20000             # oldest curve for a fresh entry (slots)
-MIN_REAL_SOL = 16.0         # real reserve floor for entry (att5: deeper proven pool)
+MIN_REAL_SOL = 13.0         # real reserve floor for entry (att6: reopen 13-16 SOL proven pools for breadth)
 MAX_REAL_SOL = 82.0         # above this the curve is about to complete
 MIN_DISTINCT_BUYERS = 6     # distinct buyers inside WINDOW
 MIN_BUY_TRADES = 8          # buy trades inside WINDOW
@@ -69,7 +72,7 @@ FIRST_SHARE = 0.16          # first order target / equity (cap permitting)
 ADD_SHARE = 0.13            # each ladder add target / equity (cap permitting)
 CASH_RESERVE_SHARE = 0.02   # keep this share of equity in cash for adds
 MIN_ORDER_SOL = 0.03        # ignore orders smaller than this
-ADD_GAP = 16                # min slots between adds on one mint (att5: slower ladder, wider book)
+ADD_GAP = 12                # min slots between adds on one mint (att6: faster ladder turnover)
 MAX_ADDS = 60               # ladder rungs per position
 ADD_MIN_MULT = 1.15         # winner adds need at least this multiple
 HAMMER_ON = 1               # allow dip adds into strong demand
