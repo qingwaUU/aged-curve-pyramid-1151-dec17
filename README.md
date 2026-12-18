@@ -9,18 +9,18 @@ Entry for the make.fun bounty
 a deterministic paper-trading bot for the `pumpfun-replay/v2` harness
 (`pumpfun-forward-6h`, ranked by net PnL, 10 SOL paper capital).
 
-## Strategy (attempt 4: paced ladder, tighter runner banks)
+## Strategy (attempt 5: wider flat-crowd book, deeper pools, slower ladder)
 
 Attempt 1 waited for aged curves and traded dust (0.03 SOL probes, 0.12 SOL
 per-coin cap) and finished below hold-cash. Attempt 2 inverts both choices:
 it buys the dip of crowd-proven coins at real size.
 
 The bot tracks every curve it sees — creation slot, creator, price
-checkpoints, and recent buy/sell flow with distinct buyers over a ~600-slot
+checkpoints, and recent buy/sell flow with distinct buyers over a ~950-slot
 window. A coin qualifies when the crowd has already shown up (at least six
 distinct recent buyers, at least eight buy trades, buy flow at least 1 SOL
-and ahead of sell flow), real reserves sit in a proven band (13–82 SOL),
-and price has pulled back into a dip band (momentum roughly -80% to -12%
+and ahead of sell flow), real reserves sit in a proven band (16–82 SOL),
+and price is flat to pulled back (momentum roughly -80% to 0%
 from the window reference) rather than chasing strength. A material creator
 sell in the window vetoes entry.
 
@@ -33,13 +33,16 @@ after a 1.6x peak, a hard stop near 0.60x cost, momentum-break and
 creator-sell exits, and a stale-position exit that recycles slots into new
 crowd coins after a short cooldown.
 
-Attempt 4 keeps attempt 3's paced ladder (adds on one mint at least
-12 slots apart, so a falling coin cannot absorb the book before its
-tape proves itself) and tightens the runner bank further: the
-trailing exit keeps 75% of the peak multiple (attempt 3: 70%,
-attempt 2: 55%). Locally on the dev window this grades +8.41 SOL
-at 21.5% max drawdown versus attempt 3's +7.99 SOL at 21.9%, with
-the stress-surrogate median improving from -1.43 to -1.34 SOL.
+Attempt 4 (paced ladder, trailing exit keeping 75% of the peak
+multiple) graded +8.41 SOL at 21.5% max drawdown locally, but with
+only 136 fills over 23 mints. Attempt 5 widens the book: longer
+950-slot crowd window, entry band ceiling raised from -12% to flat,
+ladder adds paced to 16 slots, and the reserve floor raised to
+16 SOL. Locally on the dev window this grades +11.95 SOL at 24.0%
+max drawdown, 272 fills over 33 mints, sharpe 0.285, +6.88 SOL at
+double fees. Its stress-surrogate median (-4.79 SOL) is worse than
+attempt 4's (-1.34), so attempt 5 is a variance shot while attempt 4
+stays protected as the final pick.
 
 The bot is deterministic: no clock, environment, or unseeded randomness, and
 all iteration that affects orders is sorted. It speaks the

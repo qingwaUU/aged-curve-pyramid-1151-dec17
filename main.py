@@ -13,14 +13,23 @@ runner ride under a trailing exit, cut hard on a deep loss, a
 creator dump, a momentum break, or staleness, and recycle the freed
 slot into the next crowd dip.
 
-Attempt 4 keeps attempt 3's paced ladder (adds on one mint at
-least 12 slots apart, so a falling coin cannot absorb the book
-before its tape proves itself) and tightens the runner bank
-further: the trailing exit keeps 75% of the peak multiple
-(attempt 3: 70%, attempt 2: 55%). On the dev window this grades
-+8.41 SOL at 21.5% max drawdown (attempt 3: +7.99 at 21.9%),
-and the stress-surrogate median improves from -1.43 to -1.34 SOL;
-neighbouring gap/trail values grade on a plateau.
+Attempt 4 kept attempt 3's paced ladder and tightened the runner
+bank (trailing exit keeps 75% of the peak multiple), grading
++8.41 SOL at 21.5% max drawdown on the dev window, but with only
+136 fills over 23 mints it sat far from the paid places, where
+every entry trades 778+ fills. Attempt 5 widens the book without
+chasing strength: the crowd window lengthens to 950 slots, the
+entry band ceiling rises from -12% to flat (enter a proven crowd
+that is flat or slightly down, never one pressing up -- entering
+strength graded catastrophically), ladder adds pace out to 16
+slots so the wider book cannot concentrate into one falling coin,
+and the real-reserve floor rises to 16 SOL so entries sit in
+deeper proven pools. On the dev window this grades +11.95 SOL
+at 24.0% max drawdown, 272 fills over 33 mints, sharpe 0.285,
+with +6.88 SOL at double fees; neighbouring window/gap values
+grade on a plateau. The stress-surrogate median (-4.79 SOL) is
+worse than attempt 4's, so this is a variance shot taken while
+attempt 4 stays protected as the final pick.
 
 Deterministic: no clock, no randomness, no network, no files.  Only the
 standard library and the vendored makefun_bot shim.  The hello message
@@ -40,10 +49,10 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- crowd window -----------------------------------------------------------
-WINDOW = 600                # slots of flow history kept per mint
+WINDOW = 950                # slots of flow history kept per mint (att5: longer crowd window)
 MIN_AGE = 20                # youngest curve we will touch (slots)
 MAX_AGE = 20000             # oldest curve for a fresh entry (slots)
-MIN_REAL_SOL = 13.0         # real reserve floor for entry
+MIN_REAL_SOL = 16.0         # real reserve floor for entry (att5: deeper proven pool)
 MAX_REAL_SOL = 82.0         # above this the curve is about to complete
 MIN_DISTINCT_BUYERS = 6     # distinct buyers inside WINDOW
 MIN_BUY_TRADES = 8          # buy trades inside WINDOW
@@ -51,7 +60,7 @@ MIN_BUY_SOL = 1.0           # gross buy flow inside WINDOW
 FLOW_RATIO = 1.0            # buy flow must at least match sell flow
 MAX_CREATOR_SELL_SOL = 0.30  # creator selling inside WINDOW vetoes entry
 MIN_MOMENTUM = -0.8         # dip band: price change over WINDOW floor
-MAX_MOMENTUM = -0.12        # dip band ceiling: never chase strength
+MAX_MOMENTUM = 0.0          # att5: band widened to flat proven crowd; still never chase strength
 
 # --- sizing -----------------------------------------------------------------
 EQUITY_SHARE = 0.9          # target total exposure / equity (cost basis)
@@ -60,7 +69,7 @@ FIRST_SHARE = 0.16          # first order target / equity (cap permitting)
 ADD_SHARE = 0.13            # each ladder add target / equity (cap permitting)
 CASH_RESERVE_SHARE = 0.02   # keep this share of equity in cash for adds
 MIN_ORDER_SOL = 0.03        # ignore orders smaller than this
-ADD_GAP = 12                # min slots between adds on one mint (att3: paced ladder)
+ADD_GAP = 16                # min slots between adds on one mint (att5: slower ladder, wider book)
 MAX_ADDS = 60               # ladder rungs per position
 ADD_MIN_MULT = 1.15         # winner adds need at least this multiple
 HAMMER_ON = 1               # allow dip adds into strong demand
